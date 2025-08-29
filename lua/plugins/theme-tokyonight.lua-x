@@ -1,0 +1,93 @@
+return {
+  "folke/tokyonight.nvim",
+  lazy = false,
+  priority = 1000,
+  config = function()
+    require("tokyonight").setup({
+      transparent = true,
+      dim_inactive = false,
+      hide_inactive_statusline = true,
+
+      -- 所有样式都设为透明
+      styles = {
+        sidebars = "transparent",
+        floats = "transparent",
+      },
+
+      -- 自定义透明设置
+      on_highlights = function(hl, colors)
+        -- 主要背景透明
+        hl.Normal = { bg = "NONE" }
+        hl.NormalNC = { bg = "NONE" }
+        hl.NormalFloat = { bg = "NONE" }
+
+        -- 侧边栏透明
+        hl.NvimTreeNormal = { bg = "NONE" }
+        hl.NvimTreeNormalNC = { bg = "NONE" }
+        hl.TelescopeNormal = { bg = "NONE" }
+        hl.TelescopeBorder = { bg = "NONE" }
+
+        -- 状态栏透明
+        hl.StatusLine = { bg = "NONE" }
+        hl.StatusLineNC = { bg = "NONE" }
+        hl.lualine_c_normal = { bg = "NONE" }
+
+        -- 标签栏透明
+        hl.TabLine = { bg = "NONE" }
+        hl.TabLineFill = { bg = "NONE" }
+        hl.TabLineSel = { bg = "NONE" }
+
+        -- 窗口分割线透明
+        hl.WinSeparator = { bg = "NONE" }
+        hl.VertSplit = { bg = "NONE" }
+
+        -- 弹窗透明
+        hl.Pmenu = { bg = "NONE" }
+        hl.PmenuSel = { bg = colors.bg_highlight }
+        hl.PmenuSbar = { bg = "NONE" }
+        hl.PmenuThumb = { bg = colors.fg_gutter }
+
+        -- 行号区域透明，颜色调亮
+        hl.SignColumn = { bg = "NONE" }
+        hl.LineNr = { bg = "NONE", fg = colors.fg_sidebar } -- 使用更亮的侧边栏颜色
+        hl.CursorLineNr = { bg = "NONE", fg = colors.fg } -- 当前行号最亮
+
+        -- Git 标志透明
+        hl.GitSignsAdd = { bg = "NONE" }
+        hl.GitSignsChange = { bg = "NONE" }
+        hl.GitSignsDelete = { bg = "NONE" }
+
+        -- 诊断透明
+        hl.DiagnosticSignError = { bg = "NONE" }
+        hl.DiagnosticSignWarn = { bg = "NONE" }
+        hl.DiagnosticSignInfo = { bg = "NONE" }
+        hl.DiagnosticSignHint = { bg = "NONE" }
+
+        -- 折叠透明
+        hl.Folded = { bg = "NONE" }
+        hl.FoldColumn = { bg = "NONE" }
+
+        -- 搜索透明背景
+        hl.Search = { bg = colors.bg_search, fg = colors.fg }
+        hl.IncSearch = { bg = colors.orange, fg = colors.bg_dark }
+
+        -- 选择区域保持可见性
+        hl.Visual = { bg = colors.bg_visual }
+        hl.VisualNOS = { bg = colors.bg_visual }
+
+        -- 光标行透明（可选，可能影响可读性）
+        -- hl.CursorLine = { bg = "NONE" }
+
+        -- 命令行透明
+        hl.MsgArea = { bg = "NONE" }
+      end,
+    })
+    vim.cmd([[colorscheme tokyonight]])
+
+    -- 强制设置行号颜色（在主题加载后）
+    vim.defer_fn(function()
+      vim.api.nvim_set_hl(0, "LineNr", { bg = "NONE", fg = "#7aa2f7" })
+      vim.api.nvim_set_hl(0, "CursorLineNr", { bg = "NONE", fg = "#ffffff" })
+    end, 100)
+  end,
+}

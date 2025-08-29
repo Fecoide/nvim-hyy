@@ -1,0 +1,22 @@
+> hello;
+
+---- main ----
+
+#[ss.hyy]
+#[stddef.h];
+#[lexique.hyy];
+#[stddef.hyy];
+
+*[acli+a|>os] ->> [acues];
+
+#(DESC00) :: [_];
+#(DESC00) :: [_];
+#(DESC00) <- 'desc';
+
+[
+*[acli+a|>os] :: {
+  #(test) <- 'hello_world'
+];
+
+
+

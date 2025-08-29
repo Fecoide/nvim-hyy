@@ -1,0 +1,394 @@
+" This document describes a grammatical description paradigm
+  for Gacœùle named FGFH (Fycoide-Based Gacœùle Formalism by
+  HYY). This paradigm was created by HYY. Its core is the use
+  of composable abstract units called Fycoides to formally
+  define the lexicon, phonology, and evolutionary rules of
+  Gacœùle."
+
+---- File Type ----
+
+" Regular files are *.gac, header files are *.fyc "
+
+#[stddef.fyc];                 "Import stddef.fyc"
+#[file.fyc];                   "Import file.fyc"
+" Standard definition header file, which defines commonly used Fycoides  
+  such as desc, V, C, null, etc."
+
+---- File Attributes ----
+
+#(file_metadata) <- {          "Define document attributes"
+  #(file) <- {
+    #(file_name) <- 'help',    "Document name"
+    #(file_type) <- 'gac'      "File extension"
+  },
+  #(author) <- 'Heyangyang',   "Author"
+  #(description) <- 'help'     "Description"
+};
+
+---- Data Types ----
+
+" Only the same data types can evolve into each other "
+
+#(MORP00) :: [_];              "Word type"
+#(DESC00) :: '_';              "Description type"
+
+---- Definition and Assignment ----
+
+#(DEFN00) :: [_];              "Define a single-attribute Fycoide"
+" A structure like #(xxx) is called a Fycoide  
+  or a Gacœùle grammar description template "
+
+#(DEFN01) :: {                 "Define a multi-attribute Fycoide"
+  " Within one Fycoide, the same data type  
+    can exist only once, except when nesting Fycoides"
+  '_',
+  '_', -- ERROR: Syntax Error: Duplicate data type definition
+  [_],
+};
+
+#(DESC00) <- 'desc';           "Fycoide assignment"
+
+#(DEFN02) :: {                 "Nested multi-attribute Fycoide"
+  #(DESC00) <- 'desc',
+  " Here, the description type within #(DESC00) is only  
+    assigned temporarily, and it only takes effect within  
+    the current definition scope "
+  #(MORP00) <- [morp]
+};
+
+#(flu_i) :: {
+  " Define a flu_i "
+  [_] <- *[ i | #(null) ]          " Direct Fycoide call"
+  " When calling a Fycoide, the corresponding data  
+    structure is automatically selected "
+};
+
+#(flu_i_exists) :: {               "Conditional definition"
+  " This code demonstrates the sequential execution  
+    of conditional judgments "
+  #(desc) <- 'if_flu_i_exists',
+  '_' <- {
+    *[#(flu_i)@0] >> {
+    " Check if flu_i is empty "
+    " Here, @0 means capturing the smallest preceding combination  
+      as a capture group, indexed by position and stored in an  
+      internal temporary mapping "
+      *[#(null)]@0 >> 'true',
+      " If the word value of flu_i is null,  
+        then define flu_i_exists as true "
+      " Here, @0 as a reference suffix indicates checking if the  
+        content at that address matches the content actually stored  
+        in the internal mapping "
+      [#(_)]@0 >> 'false'
+      " If the word value of flu_i is the same as the word value  
+        of flu_i (i.e., in all cases), then define flu_i_exists  
+        as false "
+    }
+  }
+};
+
+#(append_a) :: {                   "Recursive definition"
+  [_] <- {
+    [ a | #(append_a) ]
+    " Here, a Fycoide named append_a is defined recursively,  
+      specifically manifesting as one or more word type a's  
+      concatenated together "
+  }
+};
+
+#(MORP04) :: {                     "Capture assignment"
+  " Here, using a capture group, only a part of the word type  
+    is selected for assignment "
+  [_]@0 <- [[hello]@0world]
+};
+
+#(MORP04_is_hello) :: {
+  " Here, the description value of MORP04_is_hello is false "
+  '_' <- {
+    [#(MORP04)]@0 >> {
+      [hello]@0 >> 'true',
+      [_]@0 >> 'false'
+    }
+  }
+};
+
+#(MORP01) :: { [_] <- [a] };       "Example: Word concatenation"
+#(MORP02) :: { [_] <- [b] };
+#(MORP03) :: {
+  " Define MORP03 as the concatenated combination  
+    of MORP01 and MORP02"
+  [_] <- [#(MORP01)#(MORP02)]
+};
+
+---- Evolution ----
+
+*[                                 "Unconditional evolution"
+  acli-ori+a|>os
+  =bel-sim+o+a
+] -> [acueres];
+" Here, *[xx] represents the reconstructed form of the  
+  proto-language Gacœùle. The data type is still the word type."
+
+---- Common Special Symbols within Words
+  =                 Gacœùle root boundary
+  -                 Gacœùle stem-affix separator
+  +a,   +o          Proto-Gacœùle masculine/feminine
+  |>os, |>ar        Proto-Gacœùle morphological suffixes
+  |>xx-xx           Proto-Gacœùle agglutinative endings
+  <|                Gacœùle prefix marker
+  |                 OR
+  &                 AND
+  x!, [xxx]!        NOT
+  .                 Grouping (for readability, no grammatical  
+                    meaning; each group must have at least one  
+                    actual phoneme or Fycoide)
+  [.x], [x.]        Indicates that there might be other phonemes  
+                    before or after this word type
+  ...               Ellipsis for possible phonemes
+  [xx]?             Uncertain part
+----
+
+[c] -> {                           "Condition"
+  [ #(_) [e|i]   ] >> [qu],
+  " Here, the expression before the >> conditional branch operator  
+    describes the evolution condition for the target word.  
+    #(_) is a placeholder Fycoide, used to indicate the situation  
+    where the entire target word is at this position.  
+    This branch evolution means: when c is immediately followed  
+    by e or i, it becomes qu."
+  [ #(_) [a|o|u] ] >> [c]
+  " When c is immediately followed by a or o or u,  
+    it becomes c (remains unchanged)."
+};
+
+*[c, z] -> {                       "Multiple evolution"
+  " Separated by commas "
+  [ #(_) [e|i]   ] >> [qu, c],
+  [ #(_) [a|o|u] ] >> [c, ch]
+};
+
+*[-o...] -> {                      "Nested conditional evolution"
+  *[#(root)#(flu_i)@0=#(_)] >> {
+    " Here, @0 marks the preceding part for participation in the  
+      subsequent condition matching. The format can be a Fycoide  
+      or a word."
+    *[i]@0 >> [e],
+    " When the #(flu_i) at the parent condition @0 is *[i],  
+      evolve into [e]."
+    *[#(null)]@0 >> [o]
+    " When the #(flu_i) at the parent condition @0 is [#(null)],  
+      evolve into [o]."
+  }
+};
+
+[] -> {                            "Example"
+  " The vowel supplementation rule in Gacœùle, essentially  
+    a long-distance vowel harmony phenomenon."
+  *[
+    [
+      [=#(Cs)]
+      #(_)
+      [#(Cs)#(V)@1#(Cs)=]
+    ]
+    |
+    [
+      [=#(Cs)#(V)@1#(Cs)]
+      #(_)
+      [#(Cs)=]
+    ]
+  ] >> {
+    *[a]@1 >> [ i ],
+    *[e]@1 >> [ a ],
+    *[i]@1 >> [ e ],
+    *[o]@1 >> [ o ],
+    *[u]@1 >> [ u ]
+  }
+};
+
+
+---- Capture Evolution ----
+
+*[hello] @> { [#(V)] >> [#(null)] };
+" Traverse and replace all minimal capture groups that meet the condition,  
+  equivalent to evolving into [hll]."
+
+*[hello] @> { [#(_)]@2 >> [x] };
+" Traverse to the third minimal capture group, evolve it to x,  
+  equivalent to evolving into [hexlo]."
+
+*[hello] @> { [#(V)]@[0&1] >> [x] };
+" Traverse to the first and second minimal capture groups,  
+  if they are V, then evolve to x, equivalent to evolving into [hxllo]."
+" The usage of @[0&2] is because all numeric characters adjacent  
+  after @ are read together as the match group address."
+
+*[[he]llo] @> {
+  " In this example, [he] is treated as one minimal capture group,  
+    equivalent to evolving into [hexlxlxox]."
+  *[#(_)] >> [#(_)x]
+};
+
+#(StackTest) :: {
+  " Define a Fycoide representing a stack."
+  [_] <- [#(null) | #(_)#(StackTest)]
+};
+
+*[hello] @> #(StackTest);
+" Evolve via Stack into the reverse [olleh]."
+" Process h: h + #(StackTest) -> h + #(null) = h
+  Process e: e + #(StackTest) -> e + h = eh
+  Process l: l + #(StackTest) -> l + eh = leh
+  Process l: l + #(StackTest) -> l + leh = lleh
+  Process o: o + #(StackTest) -> o + lleh = olleh
+  This example proves that the definition is not a recursive call to itself,  
+  but a reference to the already constructed result data. During the traversal  
+  of @>, each position can obtain the result accumulated from the previous steps,  
+  indicating that FGFH is descriptive rather than procedural."
+
+---- Formula Definition ----
+
+#(AppendE) :: {
+  [_] <- [#(_)e]
+  " The usage of the placeholder in the assignment statement is similar  
+    to that in the conditional statement; here it is used as an input slot."
+};
+
+[blond] -> [#(AppendE)]; "[blond] -> [blonde]"
+[grand] -> [#(AppendE)]; "[grand] -> [grande]"
+
+---- Reuse and Polymorphism ----
+
+#(id) :: [_];
+" Define a Fycoide named id."
+
+#(sound) :: [_];
+" Define a Fycoide named sound."
+
+#(animal) :: {
+" Define a Fycoide named animal.  
+  It is a multi-attribute Fycoide, containing two parts:  
+  - A word type [_]: for storing the animal name.  
+  - A #(sound) Fycoide: for storing the animal's sound.  
+  This forms an abstract data structure describing the  
+  basic properties of an animal."
+  [_],
+  #(sound)
+};
+
+#(dog) :: #(animal) <- {
+" Define a Fycoide named dog, based on the #(animal) Fycoide  
+  with specific assignments:  
+  - Assign the word type to [dog], representing the dog's name.  
+  - Assign #(sound) to [bark], representing the dog's sound.  
+  Thus, #(dog) is a concrete animal instance."
+  [dog],
+  #(sound) <- [bark]
+};
+
+#(cat) :: #(animal) <- {
+" Similarly, define a Fycoide named cat, based on #(animal)  
+  with assignments:  
+  - Assign the word type to [cat], representing the cat's name.  
+  - Assign #(sound) to [meaow], representing the cat's sound.  
+  This is a concrete cat instance."
+  [cat],
+  #(sound) <- [meaow]
+};
+
+#(MakeSound) :: {
+" Define a Fycoide named MakeSound, used to return the corresponding  
+  sound based on the input animal type. This is a conditional dispatcher:"
+" Note: The assignment of #(sound) here is done within the conditional  
+  branches. Ultimately, the output of #(MakeSound) is the sound word form.  
+  This Fycoide utilizes pattern matching and conditional assignment  
+  to achieve polymorphic behavior."
+  [_] <- {
+  " Indicates acceptance of an input word type."
+    [#(_)] >> {
+      [dog] >> {
+      " If the input matches [dog], assign #(sound) to the sound  
+        of #(dog) (i.e., [bark])."
+        [#(sound)] <- [#(dog)]
+      },
+      " If the input matches [cat], assign #(sound) to the sound  
+        of #(cat) (i.e., [meaow])."
+      [cat] >> {
+        [#(sound)] <- [#(cat)]
+      }
+    }
+  }
+};
+
+[#(dog)] -> [#(MakeSound)];
+" Evolution rule: Apply the word type of #(dog) (i.e., [dog]) as input  
+  to the #(MakeSound) Fycoide. According to the definition of #(MakeSound),  
+  when the input is [dog], the output should be the sound of #(dog), [bark].  
+  This is similar to calling a function: input animal name, output sound."
+
+[#(cat)] -> [#(MakeSound)];
+" Similarly, apply the word form unit of #(cat) (i.e., [cat]) as input  
+  to the #(MakeSound) Fycoide. The output should be the sound of #(cat), [meaow]."
+
+---- Lexical Entry Definition ----
+
+#[lexique.fyc];             "Import the lexique.fyc header file"
+
+*[acli+a|>os] :: {          "Define a lexical entry"
+  #(iveygnenes) <- 'acues', "Define modern spelling"
+  #(part_of_speech) <- {    "Define part of speech"
+    #(static) <- 'masculine'
+  },
+  #(gloss)  <- 'water'      "Define meaning"
+};
+
+---- Fycoide Operator Syntax
+
+Fycoide supports two equivalent operator syntaxes.
+Choose freely based on your preference, or mix both
+styles.
+
+== Operator Reference
+
+╭────────┬───────────┬─────────────────────╮
+│ Symbol │  Keyword  │       Meaning       │
+├────────┼───────────┼─────────────────────┤
+│   ::   │ shapes    │ Define structure    │
+│   <-   │ holds     │ Assign value        │
+│   ->   │ shifts    │ Sound evolution     │
+│   >>   │ triggers  │ Conditional branch  │
+│   @>   │ flows     │ Apply pattern       │
+╰────────┴───────────┴─────────────────────╯
+
+== Examples
+
+Symbolic Style:
+
+╭──────────────────────────────FGFH─╮
+│ #(Stack) :: {                     │
+│   [_] <- [#(null) | #(_)#(Stack)] │
+│ };                                │
+│ *[hello] @> #(Stack);             │
+│ [c] -> {                          │
+│   [ #(_) [e|i] ] >> [qu]          │
+│ };                                │
+╰───────────────────────────────────╯
+
+Keyword Style:
+
+╭──────────────────────────────FGFH─╮
+│ #(Stack) shapes {                 │
+│   [_] holds [                     │
+│     #(null) | #(_)#(Stack)        │
+│   ]                               │
+│ };                                │
+│ *[hello] flows #(Stack);          │
+│ [c] shifts {                      │
+│   [ #(_) [e|i] ] triggers [qu]    │
+│ };                                │
+╰───────────────────────────────────╯
+
+Both syntaxes are fully supported by the syntax 
+checker and can be used interchangeably.
+
+----
+

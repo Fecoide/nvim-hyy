@@ -1,0 +1,446 @@
+#[file.fyc];
+#[stddef.fyc];
+
+#(file_metadata) <- {
+  #(file) <- {
+    #(file_name) <- 'comdef',
+    #(file_type) <- 'fyc'
+  },
+  #(author) <- 'Heyangyang',
+  #(description) <- 'common_language_rules_definition'
+};
+
+" comdef.fyc "
+
+"
+Auth: Heyangyang
+Desc: Common phonological rules and patterns
+Based on: stddef.fyc
+"
+
+" Universal Vowel Definitions "
+
+#(V) :: {
+  "Define basic vowel inventory for most languages"
+  #(desc) <- 'basic_vowel',
+  [_] <- [
+    a | e | i | o | u |      "latin vowels"
+    ä | ö | ü |              "umlaut vowels"
+    à | è | ì | ò | ù |      "grave accents"
+    á | é | í | ó | ú |      "acute accents"
+    â | ê | î | ô | û        "circumflex accents"
+  ]
+};
+
+#(V_front) :: {
+  "Front vowels"
+  #(desc) <- 'front_vowel',
+  [_] <- [
+    e | i |
+    é | í |
+    ê | î |
+    ä | ö | ü
+  ]
+};
+
+#(V_back) :: {
+  "Back vowels"
+  #(desc) <- 'back_vowel',
+  [_] <- [
+    a | o | u |
+    à | ò | ù |
+    á | ó | ú |
+    â | ô | û
+  ]
+};
+
+#(V_high) :: {
+  "High/close vowels"
+  #(desc) <- 'high_vowel',
+  [_] <- [
+    i | u | ü |
+    í | ú |
+    î | û
+  ]
+};
+
+#(V_low) :: {
+  "Low/open vowels"
+  #(desc) <- 'low_vowel',
+  [_] <- [ a | ä | à | á | â ]
+};
+
+#(V_mid) :: {
+  "Mid vowels"
+  #(desc) <- 'mid_vowel',
+  [_] <- [
+    e | o | ö |
+    è | ò | é |
+    ó | ê | ô
+  ]
+};
+
+#(Vs) :: {
+  "Vowel sequences and diphthongs"
+  #(desc) <- 'vowel_sequence',
+  [_] <- [
+    #(V)      |
+    #(V)#(Vs) |
+    ai | au |
+    ei | eu |
+    oi | ou |
+    ui |
+    ia | ie | io | iu |
+    ua | ue | uo | ui
+  ]
+};
+
+" Universal Consonant Definitions "
+
+#(C) :: {
+  "Define basic consonant inventory for most languages"
+  #(desc) <- 'basic_consonant',
+  [_] <- [
+    p  | b | t | d | k | g | q |                  "plosive/stops"
+    f  | v | θ | ð | s | z | ʃ | ʒ | x | ɣ | h |  "fricative"
+    ts | dz | tʃ | dʒ |                           "affricates"
+    m  | n | ŋ |                                  "nasals"
+    l  | r | ɹ |                                  "liquids"
+    j  | w                                        "glides/semivowels"
+  ]
+};
+
+#(C_plosive) :: {
+  "Plosive/stop consonants"
+  #(desc) <- 'plosive_consonant',
+  [_] <- [ p | b | t | d | k | g | q ]
+};
+
+#(C_fricative) :: {
+  "Fricative consonants"
+  #(desc) <- 'fricative_consonant',
+  [_] <- [ f | v | θ | ð | s | z | ʃ | ʒ | x | ɣ | h ]
+};
+
+#(C_nasal) :: {
+  "Nasal consonants"
+  #(desc) <- 'nasal_consonant',
+  [_] <- [ m | n | ŋ ]
+};
+
+#(C_liquid) :: {
+  "Liquid consonants"
+  #(desc) <- 'liquid_consonant',
+  [_] <- [ l | r | ɹ ]
+};
+
+#(C_glide) :: {
+  "Glide/semivowel consonants"
+  #(desc) <- 'glide_consonant',
+  [_] <- [ j | w ]
+};
+
+#(Cs) :: {
+  "Consonant clusters and sequences"
+  #(desc) <- 'consonant_cluster',
+  [_] <- [
+    #(C)      |
+    #(C)#(Cs) |
+    pl | pr | bl | br | tr  | dr  | kl  | kr  | gl | gr |
+    fl | fr | sl | sr | spl | spr | str | skr |
+    mp | nt | ŋk | lt | rt  | ld  | rd
+  ]
+};
+
+" Manner and Place Features "
+
+#(C_voiced) :: {
+  "Voiced consonants"
+  #(desc) <- 'voiced_consonant',
+  [_] <- [ b | d | g | v | ð | z | ʒ | ɣ | m | n | ŋ | l | r | ɹ | j | w ]
+};
+
+#(C_voiceless) :: {
+  "Voiceless consonants"
+  #(desc) <- 'voiceless_consonant',
+  [_] <- [ p | t | k | q | f | θ | s | ʃ | x | h ]
+};
+
+#(C_bilabial) :: {
+  "Bilabial consonants"
+  #(desc) <- 'bilabial_consonant',
+  [_] <- [ p | b | m | w ]
+};
+
+#(C_alveolar) :: {
+  "Alveolar consonants"
+  #(desc) <- 'alveolar_consonant',
+  [_] <- [ t | d | n | s | z | l | r | ɹ | ts | dz ]
+};
+
+#(C_palatal) :: {
+  "Palatal consonants"
+  #(desc) <- 'palatal_consonant',
+  [_] <- *[ ʃ | ʒ | j | tʃ | dʒ ]
+};
+
+#(C_velar) :: {
+  "Velar consonants"
+  #(desc) <- 'velar_consonant',
+  [_] <- *[ k | g | ŋ | x | ɣ ]
+};
+
+#(C_glottal) :: {
+  "Glottal consonants"
+  #(desc) <- 'glottal_consonant',
+  [_] <- [ h ]
+};
+
+" Phonological Utility Definitions "
+
+#(P) :: {
+  "Universal phoneme definition"
+  #(desc) <- 'phoneme',
+  [_] <- [ #(V) | #(C) ]
+};
+
+#(syllable) :: {
+  "Universal syllable structure"
+  #(desc) <- 'syllable',
+  [_] <- [ #(onset) #(nucleus) #(coda) ]
+};
+
+#(onset) :: {
+  "Syllable onset patterns"
+  #(desc) <- 'syllable_onset',
+  [_] <- {
+    [#(_)@0] >> {
+      [ #(_)#(nucleus)#(coda) & #(Cs)? ] >> [#(_)]
+    }
+  }
+};
+
+#(nucleus) :: {
+  "Syllable nucleus patterns"
+  #(desc) <- 'syllable_nucleus',
+  [_] <- {
+    [#(_)@0] >> {
+      [ #(onset)#(_)#(coda) & #(Vs) ]@0 >> [#(Vs)]
+    }
+  }
+};
+
+#(coda) :: {
+  "Syllable coda patterns"
+  #(desc) <- 'syllable_coda',
+  [_] <- {
+    [#(_)@0] >> {
+      [ #(onset)#(nucleus)#(_) & #(Cs)? ]@0 >> [#(_)]
+    }
+  }
+};
+
+#(word) :: {
+  "Word"
+  #(desc) <- 'word',
+  [_] <- [ #(syllable) | #(syllable)#(word) ]
+};
+
+#(word_boundary) :: {
+  "Word boundary marker"
+  #(desc) <- 'word_boundary',
+  [] <- {
+    [#(null)@0] >> {
+      [#(word)#(_)]@0 >> [#(_)],
+      [#(_)#(word)]@0 >> [#(_)]
+    }
+  }
+};
+
+" Phonological Processes "
+
+#(VoicingAssimilation) :: {
+  "Progressive voicing assimilation: consonants become voiced before voiced sounds"
+  #(desc) <- 'voicing_assimilation',
+  [_] <- {
+    [#(_)@0] >> {
+      [#(_)#(C_voiced) | #(C_voiceless) ]@0 >> {
+        [p] >> [b],
+        [t] >> [d],
+        [k] >> [g],
+        [f] >> [v],
+        [s] >> [z]
+      }
+    }
+  }
+};
+
+#(FinalDevoicing) :: {
+  "Final obstruent devoicing: voiced obstruents become voiceless at word end"
+  #(desc) <- 'final_devoicing',
+  [_] <- {
+    [#(_)@0] >> {
+      [#(_)#(word_boundary)]@0 >> {
+      [b] >> [p],
+      [d] >> [t],
+      [g] >> [k],
+      [v] >> [f],
+      [z] >> [s]
+      }
+    }
+  }
+};
+
+#(NasalAssimilation) :: {
+  "Nasal place assimilation: nasals adapt to following consonants"
+  #(desc) <- 'nasal_assimilation',
+  [_] <- {
+    [#(_)]@0 >> {
+      [ #(_)#(C_nasal) & #(C_nasal) ] >> [_]@0
+    }
+  }
+};
+
+" Common Sound Changes "
+
+#(Palatalization) :: {
+  "Palatalization before front vowels"
+  #(desc) <- 'palatalization',
+  [_] <- {
+    [#(_)@0] >> {
+      [ #(_)[e|i] ]@0 >> {
+        [t] >> [c ]
+        [d] >> [g ]
+        [s] >> [j ]
+        [n] >> [nj]
+      }
+    }
+  }
+};
+
+"
+ FIX:
+
+#(VowelHarmony) :: {
+  "Backness vowel harmony: vowels harmonize with preceding vowels"
+  #(desc) <- 'vowel_harmony',
+  [_] <- {
+  }
+};
+
+#(Elision) :: {
+  "Vowel elision in unstressed positions"
+  #(desc) <- 'vowel_elision',
+  [_] <- {
+    *[#(V)#(V)] >> {
+      [#(V)e] >> [#(_)],
+      [#(V)i] >> [#(_)],
+      [e#(V)] >> [#(_)],
+      [i#(V)] >> [#(_)]
+    }
+  }
+};
+"
+
+" Morphological Patterns "
+
+"
+#(StemExtension) :: {
+  "Common stem extensions and formants"
+  #(desc) <- 'stem_extension',
+  [_] <- {
+    *[ -#(_) ] >> {
+      [-a] >> *[+a],
+      [-o] >> *[+o],
+      [-i] >> *[+i],
+      [-e] >> *[+e]
+    }
+  }
+};
+
+#(PluralFormation) :: {
+  "Regular plural formation patterns"
+  #(desc) <- 'plural_formation',
+  [_] <- {
+    *[#(_)=] >> {
+      [#(V)=] >> [#(_)s],
+      [#(C)=] >> [#(_)es],
+      [s=] >> [#(_)ses],
+      [x=] >> [#(_)ces]
+    }
+  }
+};
+"
+
+" Word Formation "
+
+"
+#(CompoundWord) :: {
+  "Rules for compound word formation"
+  #(desc) <- 'compound_formation',
+  [_] <- {
+    *[#(_).#(_)] >> {
+      [#(V).#(V)] >> [#(_)-#(_)],
+      [#(C).#(C)] >> [#(_).o.#(_)],
+      [#(_).#(_)] >> [#(_).#(_)]
+    }
+  }
+};
+
+#(DerivationalSuffix) :: {
+  "Common derivational suffixes"
+  #(desc) <- 'derivational_suffix',
+  [_] <- {
+    *[ |>#(_) ] >> {
+      [|>os] >> *[|>us],
+      [|>ar] >> *[|>arius],
+      [|>on] >> *[|>onium],
+      [|>es] >> *[|>ensis]
+    }
+  }
+};
+"
+
+" Prosody "
+
+"
+#(StressPattern) :: {
+  "Default stress pattern: penultimate syllable"
+  #(desc) <- 'stress_pattern',
+  [_] <- {
+  }
+};
+
+#(LengthHarmony) :: {
+  "Vowel length harmony in stressed positions"
+  #(desc) <- 'length_harmony',
+  [_] <- {
+    *[#(V)́#(V)] >> {
+      [á#(_)] >> [ā#(_)],
+      [é#(_)] >> [ē#(_)],
+      [í#(_)] >> [ī#(_)],
+      [ó#(_)] >> [ō#(_)],
+      [ú#(_)] >> [ū#(_)]
+    }
+  }
+};
+"
+
+" Utility Functions "
+
+"
+#(ReverseWord) :: {
+  "Reverse the order of phonemes in a word"
+  #(desc) <- 'reverse_word',
+  [_] <- {
+    *[#(P)#(Sequence)] @> #(Stack)
+  }
+};
+
+#(CountSyllables) :: {
+  "Count syllables in a word"
+  #(desc) <- 'count_syllables',
+  '_' <- {
+  }
+};
+"

@@ -1,0 +1,47 @@
+return {{
+    "lukas-reineke/indent-blankline.nvim",
+    main = "ibl",
+    ---@module "ibl"
+    ---@type ibl.config
+    config = function()
+        require("ibl").setup({
+            scope = {
+                enabled = true,
+                show_start = true,
+                show_end = true,
+                highlight = "IblScope",
+                include = {
+                    node_type = {
+                        -- Lua
+                        ["*"] = {"chunk", "do_statement", "while_statement", "repeat_statement", "if_statement",
+                                 "for_statement", "function_definition", "local_function", "function_call",
+                                 "table_constructor"},
+                        -- JavaScript/TypeScript
+                        javascript = {"statement_block", "function", "arrow_function", "function_declaration",
+                                      "method_definition", "for_statement", "for_in_statement", "for_of_statement",
+                                      "while_statement", "if_statement", "switch_statement", "try_statement", "object",
+                                      "array"},
+                        typescript = {"statement_block", "function", "arrow_function", "function_declaration",
+                                      "method_definition", "for_statement", "for_in_statement", "for_of_statement",
+                                      "while_statement", "if_statement", "switch_statement", "try_statement", "object",
+                                      "array"},
+                        -- Python
+                        python = {"module", "function_definition", "class_definition", "for_statement",
+                                  "while_statement", "if_statement", "with_statement", "try_statement", "lambda",
+                                  "list_comprehension", "dictionary_comprehension", "set_comprehension",
+                                  "generator_expression"}
+                    }
+                }
+            },
+            indent = {
+                char = "│",
+                tab_char = "│",
+                highlight = "IblIndent"
+            },
+            exclude = {
+                filetypes = {"help", "alpha", "dashboard", "neo-tree", "Trouble", "trouble", "lazy", "mason", "notify",
+                             "toggleterm", "lazyterm"}
+            }
+        })
+    end
+}}
